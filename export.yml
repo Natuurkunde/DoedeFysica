@@ -1,0 +1,10 @@
+version: 1
+project:
+  downloads:
+    - id: DoedeFysica
+  exports:
+    - format: typst
+      template: https://github.com/TUD-JB-OS/typst_template.git
+      output: exports/book.pdf  
+      id: DoedeFysica
+      paper_size: b5
