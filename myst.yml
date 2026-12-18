@@ -7,15 +7,11 @@ project:
   keywords: [Natuurkunde, Practicum, Didactiek]
   authors: [Freek Pols]
   github: https://github.com/Natuurkunde/DoedeFysica
-  
-
-  
   jupyter: true
- 
 
 extends:
   - toc.yml
-
+  - export.yml
 
 site:
   template: book-theme
