@@ -1,75 +1,22 @@
-name: MyST GitHub Pages Deploy
+# Use this workflow to make use of the central workflows from https://freekpols.github.io/JB-workflows/.github/workflows/
+name: Deploy
+
 on:
   push:
-    branches: [main]
-env:
-  # `BASE_URL` determines the website is served from, including CSS & JS assets
-  # You may need to change this to `BASE_URL: ''`
-  BASE_URL: /${{ github.event.repository.name }}
-
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+    # branches: [main]
+      
 permissions:
   contents: read
   pages: write
   id-token: write
-
-concurrency:
-  group: 'pages'
-  cancel-in-progress: false
+  
 jobs:
   deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - uses: typst-community/setup-typst@v4
-
-    # Install Python and dependencies
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.14.10'   # or your version
-
-      - name: Install Python dependencies
-        run: |
-          python -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-          pip install jupyter-server nbclient nbformat ipykernel jupyter-client
-          # pip install plotly kaleido          
-          python -m ipykernel install --user --name=python3
-          
-    # Install MyST 
-      - name: Install MyST Markdown
-        run: npm install -g mystmd
-      
-    # Build PDF
-      - name: Build PDF
-        run: |
-          myst build --pdf
-
-      - name: Upload Output PDF as Artifact
-        uses: actions/upload-artifact@v6
-        with:
-          name: Output PDF
-          path: exports/book.pdf
-          compression-level: 0
-    
-          # Build book
-      - name: Build execute 
-        run: myst build --execute --html
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: './_build/html'
-          
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v6
+    uses: FreekPols/JB-workflows/.github/workflows/menu.yml@main
+    with:
+      build_pdf: false
+      execute_python: false
+      run_nb_checks: false
+      run_fig_checks: false
+      run_code_checks: false
+      run_git_user_log: false
