@@ -82,7 +82,7 @@ $\lambda = 635$ nm
 | 20 | 11.40 |
 :::
 :::{tab-item} Golflengte bepaling
-
+none
 :::
 ::::
 

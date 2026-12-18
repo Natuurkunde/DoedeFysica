@@ -2,3 +2,7 @@
 _build/
 pdf/
 *.pdf
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+presentaties/
