@@ -3,8 +3,8 @@ project:
   downloads:
     - id: DoedeFysica
   exports:
-    - format: typst
+    - id: DoedeFysica
+      format: typst
       template: https://github.com/TUD-JB-OS/typst_template.git
-      output: exports/book.pdf  
-      id: DoedeFysica
+      output: ./exports/book.pdf        
       paper_size: b5
